@@ -7,7 +7,6 @@ import dev.nsvmobs.entity.Beaver;
 import dev.nsvmobs.entity.Chameleon;
 import dev.nsvmobs.entity.Dripfang;
 import dev.nsvmobs.entity.Goose;
-import dev.nsvmobs.entity.Griffin;
 import dev.nsvmobs.entity.Hedgehog;
 import dev.nsvmobs.entity.HermitCrab;
 import dev.nsvmobs.entity.Meerkat;
@@ -526,8 +525,6 @@ public class ShowcaseClientTest implements FabricClientGameTest {
         });
         photo(ctx, world, spotOf(mobs, NsvEntities.OSTRICH), 3.8, 10, String.format("nsvmobs-%02d-ostrich-saddled", shot++));
 
-        shot = griffinFlight(ctx, world, shot);
-
         // carried items: a goose with stolen bread, a raccoon with an apple; a hurt goose drops its loot
         server.runOnServer(srv -> {
             ServerLevel level = srv.overworld();
@@ -559,89 +556,6 @@ public class ShowcaseClientTest implements FabricClientGameTest {
     }
 
     /**
-     * A tamed, saddled griffin flown with real key presses: a charged jump launches it, holding
-     * forward flies it where the rider looks (here: up and away), letting go hovers it, and a rider
-     * who hops off mid-air leaves it to glide down unhurt.
-     */
-    static int griffinFlight(ClientGameTestContext ctx, TestSingleplayerContext world, int shot) {
-        var server = world.getServer();
-        AABB sky = new AABB(-130, -64, -60, -30, 120, 260);
-        server.runCommand("summon nsvmobs:griffin -80.5 -60 -30.5 {PersistenceRequired:1b,Rotation:[0f,0f]}");
-        ctx.waitTicks(5);
-        server.runOnServer(srv -> {
-            Griffin g = srv.overworld().getEntities(NsvEntities.GRIFFIN, sky, e -> true).getFirst();
-            g.tameWithName(player(srv));
-            g.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
-            check(g.isTamed() && g.isSaddled(), "a tamed griffin takes a saddle");
-        });
-        server.runCommand("tp @a -80.5 -60 -32.5 0 0");
-        server.runCommand("execute positioned -80.5 -60 -30.5 run ride @p mount @e[type=nsvmobs:griffin,limit=1,sort=nearest]");
-        ctx.waitTicks(10);
-        double[] start = server.computeOnServer(srv -> {
-            Griffin g = srv.overworld().getEntities(NsvEntities.GRIFFIN, sky, e -> true).getFirst();
-            check(player(srv).getVehicle() == g, "the player rides the griffin");
-            return new double[]{g.getY(), g.getZ()};
-        });
-
-        // a charged jump: up it goes
-        ctx.getInput().holdKeyFor(o -> o.keyJump, 12);
-        ctx.waitTicks(15);
-        double launched = server.computeOnServer(srv -> {
-            Griffin g = srv.overworld().getEntities(NsvEntities.GRIFFIN, sky, e -> true).getFirst();
-            check(g.isFlying(), "a griffin takes off on a charged jump");
-            check(g.getY() > start[0] + 1.5, String.format("a griffin launches upward (%.2f -> %.2f)", start[0], g.getY()));
-            return g.getY();
-        });
-
-        // look up a little and hold forward: it climbs away where the rider looks
-        ctx.runOnClient(client -> {
-            client.player.setYRot(0.0F);
-            client.player.setXRot(-20.0F);
-            client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-        });
-        ctx.getInput().holdKeyFor(o -> o.keyUp, 50);
-        double[] flown = server.computeOnServer(srv -> {
-            Griffin g = srv.overworld().getEntities(NsvEntities.GRIFFIN, sky, e -> true).getFirst();
-            check(g.isFlying() && g.getY() > launched, String.format("a griffin climbs where its rider looks (%.2f -> %.2f)", launched, g.getY()));
-            check(g.getZ() - start[1] > 10.0, String.format("a griffin flies forward (z %.2f -> %.2f)", start[1], g.getZ()));
-            return new double[]{g.getY(), g.getZ()};
-        });
-        shoot(ctx, String.format("nsvmobs-%02d-griffin-flight", shot++));
-
-        // let go: it hovers, sinking only slowly
-        ctx.waitTicks(40);
-        server.runOnServer(srv -> {
-            Griffin g = srv.overworld().getEntities(NsvEntities.GRIFFIN, sky, e -> true).getFirst();
-            check(g.isFlying() && g.getY() > flown[0] - 4.0, String.format("a riderless-input griffin hovers (%.2f -> %.2f)", flown[0], g.getY()));
-        });
-
-        // hop off mid-air: it glides down and lands unhurt
-        ctx.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
-        server.runCommand("ride @p dismount");
-        server.runCommand(String.format("tp @a -80.5 %.1f %.1f 180 30", flown[0] + 2.0, flown[1] + 6.0));
-        ctx.runOnClient(client -> client.player.getAbilities().flying = true);   // the camera hovers to watch
-        ctx.waitTicks(30);
-        shoot(ctx, String.format("nsvmobs-%02d-griffin-gliding", shot++));
-        // watched every tick until it touches down (about 130 ticks from up there), not looked at once
-        // at the end: once down, an unridden griffin may launch into a glide of its own (GlideGoal)
-        // whenever its glide cooldown has run out, and a single late look can catch it mid-glide
-        double[] seen = {0.0, 0.0, 0.0};   // landed (1 or 0), y, health lost
-        for (int t = 0; t < 400 && seen[0] == 0.0; t++) {
-            ctx.waitTicks(1);
-            seen = server.computeOnServer(srv -> {
-                Griffin g = srv.overworld().getEntities(NsvEntities.GRIFFIN, sky, e -> true).getFirst();
-                return new double[]{g.onGround() && !g.isFlying() ? 1.0 : 0.0, g.getY(), g.getMaxHealth() - g.getHealth()};
-            });
-        }
-        check(seen[0] == 1.0, String.format("a riderless griffin glides down and lands (y %.2f)", seen[1]));
-        check(seen[2] <= 0.0, "a griffin takes no fall damage");
-        ctx.runOnClient(client -> client.player.getAbilities().flying = false);
-        server.runCommand("tp @a 0 -60 -8 0 12");   // back to the pen; let its chunks load again
-        ctx.waitTicks(40);
-        return shot;
-    }
-
-    /**
      * Every 1.4 mob with its AI switched on, in a fenced meadow with a pond, a log, flowers, wheat and
      * loose items, around the player: first in creative, then in survival (with full Resistance) so
      * the neutral ones react. Tamed pets follow and fetch. Nothing may crash, and everyone survives.
@@ -655,7 +569,7 @@ public class ShowcaseClientTest implements FabricClientGameTest {
             server.runCommand(cmd);
         }
         String[] ids = {"deer", "goose", "yak", "flamingo", "hummingbird", "seal", "beaver", "skunk", "rattlesnake", "cinder_newt",
-                "owl", "raccoon", "chameleon", "ostrich", "griffin"};
+                "owl", "raccoon", "chameleon", "ostrich"};
         for (int i = 0; i < ids.length; i++) {
             for (int k = 0; k < 2; k++) {
                 server.runCommand(String.format("summon nsvmobs:%s %.1f -60 %.1f {PersistenceRequired:1b%s}", ids[i],
@@ -700,7 +614,7 @@ public class ShowcaseClientTest implements FabricClientGameTest {
         server.runCommand("tp @a -55.5 -55 -44 0 30");
         ctx.waitTicks(10);
         shoot(ctx, String.format("nsvmobs-%02d-meadow", shot++));
-        // clear everything the 1.4 scenes left west of the pen (nursery, meadow, the flown griffin)
+        // clear everything the 1.4 scenes left west of the pen (nursery, meadow)
         server.runCommand("kill @e[type=!player,x=-130,y=-70,z=-80,dx=88,dy=250,dz=360]");
         server.runCommand("tp @a 0 -60 -8 0 12");   // back to the pen, so the scenes after this one tick
         ctx.waitTicks(40);

@@ -1,6 +1,6 @@
 # Not-So-Vanilla Mobs: mob design
 
-Fifty-five new mobs for Minecraft 26.3 (Fabric). Works alongside Village Friends 2.26 and its RPG add-on.
+Fifty-four new mobs for Minecraft 26.3 (Fabric). Works alongside Village Friends 2.26 and its RPG add-on.
 
 | # | Mob | Kind | Where | Added |
 |---|-----|------|-------|-------|
@@ -53,7 +53,7 @@ Fifty-five new mobs for Minecraft 26.3 (Fabric). Works alongside Village Friends
 | 47 | Raccoon | pet | Forest, Birch Forest, Dark Forest, Swamp | 1.4 |
 | 48 | Chameleon | pet | Jungle, Bamboo Jungle, Sparse Jungle | 1.4 |
 | 49 | Ostrich | mount | Savanna, Savanna Plateau | 1.4 |
-| 50 | Griffin | flying mount | Stony, Jagged and Frozen Peaks, Meadow (rare) | 1.4 |
+| 50 | ~~Griffin~~ | moved to Skyborne | | 1.4 |
 | 51 | Cheetah | pet | Savanna, Savanna Plateau, Windswept Savanna | 1.5 |
 | 52 | Elephant | neutral | Savanna, Savanna Plateau (rare) | 1.5 |
 | 53 | Kangaroo | neutral | Badlands, Wooded Badlands, Windswept Savanna | 1.5 |
@@ -690,26 +690,7 @@ fluffy and striped brown.
 - Drops: feather 1–3.
 
 ### 50. Griffin
-A mountain griffin. The front half is an eagle: a white-feathered head and neck ruff, a hooked
-golden beak, fierce amber eyes, and scaly yellow forelegs with black talons. The back half is a
-tawny lion: short golden fur, muscular haunches and a long tail ending in a dark tuft. Two great
-brown wings with pale-barred flight feathers fold along its back as it walks. Chicks are fluffy,
-white and buff, with stubby wings.
-- Wild griffins live high on mountain peaks (rare). They prowl the slopes and launch into short
-  glides off ledges.
-- Tamed and saddled like a horse: mount it until it stops bucking you off (raw meat calms it
-  faster), then put a saddle on it.
-- Flying, with a saddle:
-  - On the ground, jump to take off; charge the jump bar longer to launch higher.
-  - In the air it flies where you look while you hold forward: look up to climb, down to dive.
-  - Tap jump for a strong wing-beat upward.
-  - Let go of forward and it hovers, sinking slowly.
-  - Touch the ground to land.
-  - It can't take off from water, and chicks can't fly.
-- Neither the griffin nor its rider takes fall damage.
-- Slower than a horse on foot; in the air faster than any horse can run.
-- Heals with raw meat. Breeds with golden apples. 30 health.
-- Drops: feather 1–3.
+Moved to its own flying mod, Skyborne. The number stays so the others keep theirs.
 
 ### 51. Cheetah
 A lean savanna cat built for speed, nothing like a heavy panther or a stubby ocelot: a small round
@@ -802,7 +783,6 @@ The Java animation code drives these part names:
 | raccoon | `body` with `tail` (with `tail_tip`), `head` (child of root, with `mouth`: an empty part just below the front of the snout where a carried item is drawn), `right_front_leg`, `left_front_leg`, `right_hind_leg`, `left_hind_leg` |
 | chameleon | `body` with `head` (with `right_eye` / `left_eye` turrets and `casque`), `tail` (with `tail_curl`), four legs as children of body |
 | ostrich | `body` with `neck` (with `head`), `right_wing` / `left_wing`, `tail` and `saddle` (shown only when saddled); `right_leg` / `left_leg` (children of root) each with `right_shin` / `left_shin` |
-| griffin | `body` with `neck` (with `head`), `right_wing` / `left_wing` (folded along the back at rest; the code spreads and beats them in flight) each with `right_wing_tip` / `left_wing_tip`, `tail` (with `tail_tuft`) and `saddle` (shown only when saddled); `right_front_leg`, `left_front_leg` (eagle legs), `right_hind_leg`, `left_hind_leg` (lion legs) (children of root) |
 | cheetah | `body` (the chest; pivot mid-back) with `hips` (the loin, same pivot; the code arches and stretches it in the gallop), `neck` (with `head`; under `head`: `jaw` (the code drops it to pant, showing `tongue`) and optional `right_ear` / `left_ear`), `right_front_leg` / `left_front_leg` (children of body); `right_hind_leg` / `left_hind_leg` and `tail` (with `tail_mid`, then `tail_tip`) are children of `hips`. Each leg has a lower segment child named `<leg>_lower` (e.g. `right_front_leg_lower`); the hind legs' lower segments carry `right_hind_foot` / `left_hind_foot` |
 | elephant | `body` with `head` and `tail`; under `head`: `trunk1` > `trunk2` > `trunk3` (a chain), `right_ear` / `left_ear` (pivot at the front edge where they meet the head; the code swings them out), `right_tusk` / `left_tusk` (hidden on calves), optional `jaw`; `right_front_leg`, `left_front_leg`, `right_hind_leg`, `left_hind_leg` (children of root) |
 | kangaroo | `body` (pivot at the hips; the code tips it upright to box) with `head` (with `right_ear` / `left_ear`), `right_arm` / `left_arm` (they jab) and `pouch` (hidden on bucks); `tail` (child of root, with `tail_tip`); `right_leg` / `left_leg` (the thighs, children of root) each with `right_shin` / `left_shin` and under that `right_foot` / `left_foot` (the long hind foot) |
@@ -818,5 +798,5 @@ dripfang 0.9x0.55, angler 0.9x0.8, driftcap 0.8x1.2, meerkat 0.4x0.6, penguin 0.
 troll 1.6x2.9, prowler 1.0x1.0, stormcaller 0.6x1.95, brineclaw 1.8x1.0, rimewraith 0.8x2.2, riftstalker
 0.7x2.7, oregorger 1.6x1.3, deer 0.8x1.4, goose 0.6x1.0, yak 1.3x1.5, flamingo 0.6x1.5, hummingbird
 0.35x0.35, seal 0.9x0.6, beaver 0.7x0.6, skunk 0.6x0.5, rattlesnake 0.9x0.35, cinder newt 0.7x0.4,
-owl 0.5x0.8, raccoon 0.6x0.6, chameleon 0.5x0.4, ostrich 0.9x1.9, griffin 1.4x1.7, cheetah 0.7x1.0,
+owl 0.5x0.8, raccoon 0.6x0.6, chameleon 0.5x0.4, ostrich 0.9x1.9, cheetah 0.7x1.0,
 elephant 1.9x2.6, kangaroo 0.8x1.7, orchid mantis 0.7x0.9, manta ray 1.6x0.5.

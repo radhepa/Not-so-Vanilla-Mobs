@@ -24,7 +24,6 @@ import dev.nsvmobs.entity.Gloomwing;
 import dev.nsvmobs.entity.Glowmoth;
 import dev.nsvmobs.entity.Goose;
 import dev.nsvmobs.entity.Gravewarden;
-import dev.nsvmobs.entity.Griffin;
 import dev.nsvmobs.entity.Hedgehog;
 import dev.nsvmobs.entity.HermitCrab;
 import dev.nsvmobs.entity.Hummingbird;
@@ -509,14 +508,6 @@ public final class NsvEntities {
             .attributes(Ostrich::createAttributes)
             .spawnRule(Animal::checkAnimalSpawnRules)
             .spawnsIn(4, 2, 3, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
-            .register();
-
-    /** A flying mount: tamed and saddled like a horse, then flown where its rider looks. */
-    public static final EntityType<Griffin> GRIFFIN = MobEntry.builder("griffin", Griffin::new, MobCategory.CREATURE)
-            .size(1.4F, 1.7F, 1.55F).type(t -> t.passengerAttachments(1.45F).clientTrackingRange(10))
-            .attributes(Griffin::createAttributes)
-            .spawnRule(Griffin::checkSpawnRules)
-            .spawnsIn(2, 1, 2, Biomes.STONY_PEAKS, Biomes.JAGGED_PEAKS, Biomes.FROZEN_PEAKS, Biomes.MEADOW)
             .register();
 
     // -- projectiles and other non-mob entities -------------------------------------------------

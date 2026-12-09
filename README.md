@@ -1,9 +1,9 @@
 # Not-So-Vanilla Mobs
 
-Fifty-five new mobs for **Minecraft 26.3** (Fabric): three zombie variants, four skeleton variants,
+Fifty-four new mobs for **Minecraft 26.3** (Fabric): three zombie variants, four skeleton variants,
 eight other hostile creatures, ten challengers (big, rare monsters with attacks you can learn to
-beat), thirteen friendly animals, eight neutral animals, seven pets and two mounts (one of them
-flies).
+beat), thirteen friendly animals, eight neutral animals, seven pets and a mount. (The Griffin moved
+to its own flying mod, Skyborne.)
 
 | Mob | Kind | Where to find it | What it does |
 |-----|------|------------------|--------------|
@@ -56,14 +56,13 @@ flies).
 | **Raccoon** | pet | Forests, Dark Forest, Swamp | Tame it with a snack (cookie, apple, bread, berries). A pack rat: it gathers items lying around and brings them to you. |
 | **Chameleon** | pet | jungles | Tame it with spider eyes. Its skin takes the colour of whatever it stands on; crouch beside it and you turn invisible too. |
 | **Ostrich** | mount | Savanna, Savanna Plateau | Tame and saddle it like a horse. The fastest mount on flat ground, a weak jumper, and it glides down from heights with no fall damage. |
-| **Griffin** | flying mount | Stony, Jagged and Frozen Peaks, Meadow (rare) | Eagle in front, lion behind. Tame and saddle it like a horse, then fly it where you look. No fall damage for it or you. |
 | **Cheetah** | pet | Savanna, Savanna Plateau, Windswept Savanna | The fastest thing on legs, in short bursts. Tame it with raw chicken or rabbit. Sprint beside it for Speed II; it runs down and pounces on whatever you fight. |
 | **Elephant** | neutral | Savanna, Savanna Plateau (rare) | Fills its trunk at water and hoses down anyone on fire. Hurt one and the herd trumpets and charges. Breeds with melon slices. |
 | **Kangaroo** | neutral | Badlands, Wooded Badlands, Windswept Savanna | Bounds everywhere. Hit a buck and it boxes back, finishing with a two-footed kick; does carry their joeys in the pouch. Breeds with wheat. |
 | **Orchid Mantis** | neutral | Cherry Grove, Flower Forest | Looks like a cluster of blossoms until you walk up to it: then it snatches and holds you. Watch for a flower that turns its head. Crouch past it. |
 | **Manta Ray** | friendly, swimming | warm and lukewarm oceans | Glides in slow loops and leaps clear of the water. Grab on with an empty hand and it swims where you look. |
 
-All fifty-five have spawn eggs in the Spawn Eggs creative tab. The full design is in [DESIGN.md](DESIGN.md).
+All fifty-four have spawn eggs in the Spawn Eggs creative tab. The full design is in [DESIGN.md](DESIGN.md).
 More mobs are on the way; [ARCHITECTURE.md](ARCHITECTURE.md) explains how the mod is put together
 and walks through adding one.
 
@@ -137,15 +136,6 @@ Each challenger warns you before its big attack, and each has a weakness:
 - The fastest mount on flat ground, but it only jumps about a block and a half.
 - While you ride it, it flaps its wings and glides down from any height. Neither of you takes fall
   damage.
-
-## The Griffin
-- Tame it like a horse: keep mounting it until it stops bucking you off (raw meat calms it faster).
-  Then put a saddle on it (crouch and use it to open its inventory).
-- **To fly:** on the ground, jump to take off. Hold the jump longer to launch higher.
-- **In the air:** hold forward and it flies where you look. Look up to climb and down to dive.
-  - Tap jump for an extra wing-beat upward.
-  - Let go of forward and it hovers, sinking slowly. Touch the ground to land.
-- Neither of you takes fall damage. Heal it with raw meat; breed two with golden apples.
 
 ## Riding a Manta Ray
 - Swim up to a Manta Ray and use it with an empty hand to grab on. No taming or saddle needed.

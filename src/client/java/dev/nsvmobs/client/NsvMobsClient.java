@@ -26,7 +26,6 @@ import dev.nsvmobs.client.model.Geometry;
 import dev.nsvmobs.client.model.GloomwingModel;
 import dev.nsvmobs.client.model.GlowmothModel;
 import dev.nsvmobs.client.model.GooseModel;
-import dev.nsvmobs.client.model.GriffinModel;
 import dev.nsvmobs.client.model.HedgehogModel;
 import dev.nsvmobs.client.model.HermitCrabModel;
 import dev.nsvmobs.client.model.HummingbirdModel;
@@ -236,11 +235,6 @@ public final class NsvMobsClient implements ClientModInitializer {
             s.saddled = e.isSaddled();
             s.flying = e.isGliding();
         }, List.of("ostrich", "ostrich_chick")));
-        renderer(NsvEntities.GRIFFIN, ctx -> new CritterRenderer<>(ctx, "griffin", GriffinModel::new, 0.9F, (e, s) -> {
-            s.variant = e.isBaby() ? 1 : 0;
-            s.saddled = e.isSaddled();
-            s.flying = e.isFlying();
-        }, List.of("griffin", "griffin_chick")));
         renderer(NsvEntities.WYRMLING, ctx -> new CritterRenderer<>(ctx, "wyrmling", WyrmlingModel::new, 0.4F, (e, s) -> {
             s.sitting = e.isInSittingPose();
             s.flying = e.isFlying();
